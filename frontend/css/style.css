@@ -1,3 +1,15 @@
+/*
+PROYECTO: AppEventos
+MODIFICADO POR: Edgar Ortiz
+CONTACTO: edgar.yortiz@gmail.com| 
+CELULAR: +34 613577608
+FECHA: 2026-04-27
+EDITADO CON: IA (Google Antigravity)
+DESCRIPCION: Estilos para la interfaz de la bóveda de VaultKey con soporte para logotipos dinámicos.
+HISTORIAL DE CAMBIOS:
+2026-04-27 - MODIFICACION: Mejora de UI y soporte de logos - Edgar Ortiz
+==============================================================================
+*/
 :root {
     --bg-color: #0d1117;
     --card-bg: #161b22;
@@ -64,6 +76,10 @@ header h1 { color: var(--accent); font-size: 24px; letter-spacing: 1px;}
     align-items: center; transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .vault-item:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.8); }
+/* [2026-04-27] ADD - Estilos para contenedores de logos y marcas - Edgar Ortiz */
+.vault-content-wrapper { display: flex; align-items: center; flex: 1; }
+.vault-brand { margin-right: 16px; display: flex; align-items: center; }
+.brand-logo { width: 48px; height: 48px; border-radius: 10px; object-fit: contain; background-color: #fff; padding: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
 .vault-info h4 { margin-bottom: 4px; color: white; }
 .vault-info p { font-size: 14px; color: #8b949e; margin-bottom: 2px; }
 .pwd-reveal { cursor: pointer; color: var(--accent); background: none; border: none; font-size: 14px; padding: 4px; border-radius: 4px; font-weight: bold;}

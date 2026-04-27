@@ -1,0 +1,11 @@
+{
+  "name": "vaultkey-root",
+  "version": "1.0.0",
+  "description": "VaultKey application root",
+  "scripts": {
+    "start": "npm start --prefix backend",
+    "dev": "npm run dev --prefix backend"
+  },
+  "author": "Edgar Ortiz",
+  "license": "ISC"
+}

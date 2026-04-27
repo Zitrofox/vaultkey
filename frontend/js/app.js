@@ -1,4 +1,17 @@
+/*
+PROYECTO: AppEventos
+MODIFICADO POR: Edgar Ortiz
+CONTACTO: edgar.yortiz@gmail.com| 
+CELULAR: +34 613577608
+FECHA: 2026-04-27
+EDITADO CON: IA (Google Antigravity)
+DESCRIPCION: Lógica del frontend para VaultKey, incluyendo gestión de bóveda y obtención de favicons.
+HISTORIAL DE CAMBIOS:
+2026-04-27 - MODIFICACION: Implementación de obtención dinámica de logotipos - Edgar Ortiz
+==============================================================================
+*/
 const API_URL = 'http://localhost:5000/api';
+
 
 // UI Elements
 const authView = document.getElementById('auth-view');
@@ -122,6 +135,31 @@ async function loadVault() {
     }
 }
 
+// [2026-04-27] ADD - Función para normalizar dominios y obtener logos - Edgar Ortiz
+function getDomain(input) {
+    let domain = input.toLowerCase().trim();
+    
+    // Si contiene espacios (ej. "Banco Santander")
+    if (domain.includes(' ')) {
+        // Casos especiales para bancos comunes en español
+        if (domain.includes('santander')) return 'santander.com';
+        if (domain.includes('bbva')) return 'bbva.com';
+        if (domain.includes('caixa') || domain.includes('caixabank')) return 'caixabank.es';
+        
+        // Quitar espacios (bancosantander)
+        domain = domain.replace(/\s+/g, '');
+    }
+
+    if (!domain.includes('.')) domain += '.com';
+    try {
+        if (!domain.startsWith('http')) domain = 'https://' + domain;
+        const url = new URL(domain);
+        domain = url.hostname.replace('www.', '');
+    } catch(e) {}
+    
+    return domain;
+}
+
 function renderVault(entries) {
     vaultList.innerHTML = '';
     if (entries.length === 0) {
@@ -130,15 +168,27 @@ function renderVault(entries) {
     }
 
     entries.forEach(entry => {
+        // [2026-04-27] MOD - Obtención de logo mediante dominio normalizado - Edgar Ortiz
+        const domain = getDomain(entry.website);
+        // Usamos la API de Google Favicons ya que Clearbit está reportando caída de red o cierre de servicio público
+        const logoUrl = `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+        const fallbackUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(entry.website)}&background=random&color=fff&size=128`;
+
         const item = document.createElement('div');
         item.className = 'vault-item';
+        // [2026-04-27] MOD - Inclusión de wrapper para logo y detalles - Edgar Ortiz
         item.innerHTML = `
-            <div class="vault-info">
-                <h4>${entry.website}</h4>
-                <p>User: ${entry.username}</p>
-                <p>Pass: <span class="pwd-text">••••••••</span> 
-                   <button class="pwd-reveal" data-pwd="${entry.password}">Mostrar</button>
-                </p>
+            <div class="vault-content-wrapper">
+                <div class="vault-brand">
+                    <img src="${logoUrl}" alt="Logo" class="brand-logo" onerror="this.src='${fallbackUrl}'">
+                </div>
+                <div class="vault-info">
+                    <h4>${entry.website}</h4>
+                    <p>User: ${entry.username}</p>
+                    <p>Pass: <span class="pwd-text">••••••••</span> 
+                       <button class="pwd-reveal" data-pwd="${entry.password}">Mostrar</button>
+                    </p>
+                </div>
             </div>
             <button class="del-btn" data-id="${entry._id}">Eliminar</button>
         `;
