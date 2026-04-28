@@ -13,7 +13,7 @@ const VaultEntrySchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    password: { // We will ensure this is AES encrypted string
+    password: { 
         type: String,
         required: true
     },

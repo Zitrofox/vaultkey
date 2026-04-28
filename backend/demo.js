@@ -14,15 +14,12 @@ const app = express();
   await mongoose.connect(uri);
   console.log('InMemory MongoDB connected for Demonstration:', uri);
 
-  // Init Middleware
   app.use(cors());
   app.use(express.json({ extended: false }));
 
-  // Define Routes
   app.use('/api/auth', require('./routes/auth'));
   app.use('/api/vault', require('./routes/vault'));
 
-  // Serve static frontend
   app.use(express.static(path.join(__dirname, '../frontend')));
 
   const PORT = process.env.PORT || 5000;

@@ -1,24 +1,9 @@
-/*
-PROYECTO: AppEventos
-MODIFICADO POR: Edgar Ortiz
-CONTACTO: edgar.yortiz@gmail.com| 
-CELULAR: +34 613577608
-FECHA: 2026-04-27
-EDITADO CON: IA (Google Antigravity)
-DESCRIPCION: Lógica del frontend para VaultKey, incluyendo gestión de bóveda y obtención de favicons.
-HISTORIAL DE CAMBIOS:
-2026-04-27 - MODIFICACION: Implementación de obtención dinámica de logotipos - Edgar Ortiz
-==============================================================================
-*/
 const API_URL = 'http://localhost:5000/api';
 
-
-// UI Elements
 const authView = document.getElementById('auth-view');
 const dashView = document.getElementById('dashboard-view');
 const logoutBtn = document.getElementById('logout-btn');
 
-// Auth elements
 const authTitle = document.getElementById('auth-title');
 const authForm = document.getElementById('auth-form');
 const authSubmit = document.getElementById('auth-submit');
@@ -27,7 +12,6 @@ const authError = document.getElementById('auth-error');
 const usernameInput = document.getElementById('username');
 const passwordInput = document.getElementById('password');
 
-// Vault elements
 const vaultList = document.getElementById('vault-list');
 const newPwdBtn = document.getElementById('new-pwd-btn');
 const newPwdFormContainer = document.getElementById('new-pwd-form-container');
@@ -37,7 +21,6 @@ const vaultError = document.getElementById('vault-error');
 
 let isLoginMode = true;
 
-// Init
 function init() {
     const token = localStorage.getItem('vaultkey_token');
     if (token) {
@@ -47,7 +30,6 @@ function init() {
     }
 }
 
-// View switching
 function showAuth() {
     authView.classList.remove('hidden');
     dashView.classList.add('hidden');
@@ -61,7 +43,6 @@ function showDashboard() {
     loadVault();
 }
 
-// Auth Switching
 authSwitchLink.addEventListener('click', (e) => {
     e.preventDefault();
     isLoginMode = !isLoginMode;
@@ -72,7 +53,6 @@ authSwitchLink.addEventListener('click', (e) => {
     authError.classList.add('hidden');
 });
 
-// Auth Submission
 authForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const username = usernameInput.value;
@@ -100,13 +80,11 @@ authForm.addEventListener('submit', async (e) => {
     }
 });
 
-// Logout
 logoutBtn.addEventListener('click', () => {
     localStorage.removeItem('vaultkey_token');
     showAuth();
 });
 
-// Vault Form UI
 newPwdBtn.addEventListener('click', () => {
     newPwdFormContainer.classList.remove('hidden');
     vaultError.classList.add('hidden');
@@ -116,7 +94,6 @@ cancelNewPwd.addEventListener('click', () => {
     newPwdForm.reset();
 });
 
-// Load Vault
 async function loadVault() {
     const token = localStorage.getItem('vaultkey_token');
     try {
@@ -135,18 +112,15 @@ async function loadVault() {
     }
 }
 
-// [2026-04-27] ADD - Función para normalizar dominios y obtener logos - Edgar Ortiz
 function getDomain(input) {
     let domain = input.toLowerCase().trim();
-    
-    // Si contiene espacios (ej. "Banco Santander")
+
     if (domain.includes(' ')) {
-        // Casos especiales para bancos comunes en español
+        
         if (domain.includes('santander')) return 'santander.com';
         if (domain.includes('bbva')) return 'bbva.com';
         if (domain.includes('caixa') || domain.includes('caixabank')) return 'caixabank.es';
-        
-        // Quitar espacios (bancosantander)
+
         domain = domain.replace(/\s+/g, '');
     }
 
@@ -168,15 +142,15 @@ function renderVault(entries) {
     }
 
     entries.forEach(entry => {
-        // [2026-04-27] MOD - Obtención de logo mediante dominio normalizado - Edgar Ortiz
+        
         const domain = getDomain(entry.website);
-        // Usamos la API de Google Favicons ya que Clearbit está reportando caída de red o cierre de servicio público
+        
         const logoUrl = `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
         const fallbackUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(entry.website)}&background=random&color=fff&size=128`;
 
         const item = document.createElement('div');
         item.className = 'vault-item';
-        // [2026-04-27] MOD - Inclusión de wrapper para logo y detalles - Edgar Ortiz
+        
         item.innerHTML = `
             <div class="vault-content-wrapper">
                 <div class="vault-brand">
@@ -195,7 +169,6 @@ function renderVault(entries) {
         vaultList.appendChild(item);
     });
 
-    // Add listeners for reveal and delete
     document.querySelectorAll('.pwd-reveal').forEach(btn => {
         btn.addEventListener('click', (e) => {
             const span = e.target.previousElementSibling;
@@ -218,7 +191,6 @@ function renderVault(entries) {
     });
 }
 
-// Add new entry
 newPwdForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const token = localStorage.getItem('vaultkey_token');
@@ -259,5 +231,4 @@ async function deleteEntry(id) {
     }
 }
 
-// Start
 init();

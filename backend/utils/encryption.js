@@ -1,7 +1,6 @@
 const CryptoJS = require('crypto-js');
 require('dotenv').config();
 
-// Ensure there's a strong fallback for demo purposes
 const SECRET_KEY = process.env.ENCRYPTION_KEY || 'vaultkey_aes_ultra_secret_key_2026';
 
 const encrypt = (text) => {

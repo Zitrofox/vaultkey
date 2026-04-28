@@ -7,7 +7,7 @@ const UserSchema = new mongoose.Schema({
         unique: true
     },
     password: {
-        type: String, // Will store bcrypt hash
+        type: String, 
         required: true
     },
     date: {

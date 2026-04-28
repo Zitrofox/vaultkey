@@ -6,7 +6,6 @@ const { encrypt, decrypt } = require('../utils/encryption');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'vaultkey_jwt_secret';
 
-// Middleware for auth verification
 const verifyToken = (req, res, next) => {
     const token = req.header('x-auth-token');
     if (!token) return res.status(401).json({ msg: 'No token, authorization denied' });
@@ -19,12 +18,10 @@ const verifyToken = (req, res, next) => {
     }
 };
 
-// @route GET api/vault
-// @desc Get all vault entries for logged in user (decrypted)
 router.get('/', verifyToken, async (req, res) => {
     try {
         const entries = await VaultEntry.find({ user: req.user.id }).sort({ date: -1 });
-        // DECRYPT PASSWORDS BEFORE SENDING TO FRONTEND
+        
         const decryptedEntries = entries.map(entry => {
             let descryptedPassword = '';
             try {
@@ -47,12 +44,10 @@ router.get('/', verifyToken, async (req, res) => {
     }
 });
 
-// @route POST api/vault
-// @desc Add new vault entry
 router.post('/', verifyToken, async (req, res) => {
     const { website, username, password } = req.body;
     try {
-        // ENCRYPT PASSWORD BEFORE SAVING TO DB
+        
         const encryptedPassword = encrypt(password);
         
         const newEntry = new VaultEntry({
@@ -66,7 +61,7 @@ router.post('/', verifyToken, async (req, res) => {
             _id: entry._id,
             website: entry.website,
             username: entry.username,
-            password: password, // return the original unencrypted for immediate UI use
+            password: password, 
             date: entry.date
         });
     } catch (err) {
@@ -75,8 +70,6 @@ router.post('/', verifyToken, async (req, res) => {
     }
 });
 
-// @route DELETE api/vault/:id
-// @desc Delete an entry
 router.delete('/:id', verifyToken, async (req, res) => {
     try {
         let entry = await VaultEntry.findById(req.params.id);

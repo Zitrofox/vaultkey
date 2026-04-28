@@ -6,7 +6,6 @@ const User = require('../models/User');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'vaultkey_jwt_secret';
 
-// Middleware for auth verification
 const verifyToken = (req, res, next) => {
     const token = req.header('x-auth-token');
     if (!token) return res.status(401).json({ msg: 'No token, authorization denied' });
@@ -19,7 +18,6 @@ const verifyToken = (req, res, next) => {
     }
 };
 
-// @route POST api/auth/register
 router.post('/register', async (req, res) => {
     const { username, password } = req.body;
     try {
@@ -28,7 +26,7 @@ router.post('/register', async (req, res) => {
 
         user = new User({ username, password });
         const salt = await bcrypt.genSalt(10);
-        user.password = await bcrypt.hash(password, salt); // HASH THE PASSWORD ALWAYS
+        user.password = await bcrypt.hash(password, salt); 
         await user.save();
 
         const payload = { user: { id: user.id } };
@@ -42,14 +40,13 @@ router.post('/register', async (req, res) => {
     }
 });
 
-// @route POST api/auth/login
 router.post('/login', async (req, res) => {
     const { username, password } = req.body;
     try {
         let user = await User.findOne({ username });
         if (!user) return res.status(400).json({ msg: 'Invalid Credentials' });
 
-        const isMatch = await bcrypt.compare(password, user.password); // COMPARE HASHES
+        const isMatch = await bcrypt.compare(password, user.password); 
         if (!isMatch) return res.status(400).json({ msg: 'Invalid Credentials' });
 
         const payload = { user: { id: user.id } };
